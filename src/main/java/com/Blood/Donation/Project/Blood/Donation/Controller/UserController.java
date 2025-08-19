@@ -1,0 +1,41 @@
+package com.Blood.Donation.Project.Blood.Donation.Controller;
+
+import com.Blood.Donation.Project.Blood.Donation.Entity.Patient;
+import com.Blood.Donation.Project.Blood.Donation.Entity.User;
+import com.Blood.Donation.Project.Blood.Donation.Service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/user")
+public class UserController {
+    @Autowired
+    UserService userService;
+
+    @GetMapping
+    public ResponseEntity<List<User>> getuser()
+    {
+        return ResponseEntity.ok(userService.getuser());
+    }
+
+    @PostMapping
+    public ResponseEntity<User> insertuser(@RequestBody User user)
+    {
+        return ResponseEntity.ok(userService.insertuser(user));
+    }
+
+    @PutMapping("{u_id}")
+    public ResponseEntity<User> updateuser(@PathVariable long u_id, @RequestBody User user1)
+    {
+        return ResponseEntity.ok(userService.updateuser(u_id,user1));
+    }
+
+    @DeleteMapping("{u_id}")
+    public ResponseEntity<User> deleteuser(@PathVariable long u_id)
+    {
+        return ResponseEntity.ok(userService.deleteuser(u_id));
+    }
+}
