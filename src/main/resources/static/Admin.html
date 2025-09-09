@@ -69,6 +69,35 @@
             </div>
         </div>
     </div>
+    <script>
+        async function loadDashboardCounts() {
+          try {
+            const usersRes = await fetch("http://localhost:8089/dashboard/total-users");
+            const donorsRes = await fetch("http://localhost:8089/dashboard/total-donors");
+            const campsRes = await fetch("http://localhost:8089/dashboard/total-camps");
+
+            if(!usersRes.ok || !donorsRes.ok || !campsRes.ok) {
+              throw new Error("Failed to fetch dashboard counts");
+            }
+
+            const users = await usersRes.json();
+            const donors = await donorsRes.json();
+            const camps = await campsRes.json();
+
+            document.getElementById("donorsCount").innerText = users;
+            document.getElementById("requestsCount").innerText = donors;
+            document.getElementById("campsCount").innerText = camps;
+
+            console.log("✅ Dashboard counts loaded");
+          } catch(err) {
+            console.error("❌ Error loading dashboard counts:", err);
+          }
+        }
+
+        // Load counts when page loads
+        window.onload = loadDashboardCounts;
+    </script>
+
 
     <!-- Add Medical Camp Form -->
     <div class="form-container">
