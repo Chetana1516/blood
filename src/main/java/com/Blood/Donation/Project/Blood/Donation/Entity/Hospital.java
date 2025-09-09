@@ -15,10 +15,13 @@ public class Hospital {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long h_id;
     private String hname;
+    private String haddress;
 
-    @OneToOne
+    @ManyToOne
+    @JoinColumn(name = "admin_id")
     private Admin admin;
 
-    @OneToOne
+    @ManyToOne
     private Medical medical;
+
 }

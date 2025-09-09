@@ -21,8 +21,14 @@ public class Donor {
     private String dbloodgroup;
     private long dphoneno;
     private String blood_status;
+    private String dmail;
 
-    @OneToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "medical_id")
     private Medical medical;
+
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_u_id", unique = true)
+    private User user;
+
 }

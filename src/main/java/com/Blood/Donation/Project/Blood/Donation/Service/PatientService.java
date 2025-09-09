@@ -2,6 +2,8 @@ package com.Blood.Donation.Project.Blood.Donation.Service;
 
 import com.Blood.Donation.Project.Blood.Donation.Entity.Medical;
 import com.Blood.Donation.Project.Blood.Donation.Entity.Patient;
+import com.Blood.Donation.Project.Blood.Donation.Repository.DonorRepository;
+import com.Blood.Donation.Project.Blood.Donation.Repository.MedicalRepository;
 import com.Blood.Donation.Project.Blood.Donation.Repository.PatientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,13 +16,17 @@ public class PatientService {
     @Autowired
     PatientRepository patientRepository;
 
+@Autowired
+    MedicalRepository medicalRepository;
+@Autowired
+    DonorRepository donorRepository;
+
     public List<Patient> getpatient()
     {
         return patientRepository.findAll();
     }
 
-    public Patient insertpatient(Patient patient)
-    {
+    public Patient insertpatient(Patient patient) {
         return patientRepository.save(patient);
     }
 

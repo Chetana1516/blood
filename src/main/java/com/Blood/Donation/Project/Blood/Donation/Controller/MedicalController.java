@@ -9,7 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/medical")
 public class MedicalController {
@@ -23,9 +23,8 @@ public class MedicalController {
     }
 
     @PostMapping
-    public ResponseEntity<Medical> insertmedical(@RequestBody Medical medical)
-    {
-        return ResponseEntity.ok(medicalService.insertmedical(medical));
+    public Medical addCamp(@RequestBody Medical medical) {
+        return medicalService.addMedicalCamp(medical);
     }
 
     @PutMapping("{m_id}")

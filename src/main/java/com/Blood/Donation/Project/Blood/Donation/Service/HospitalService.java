@@ -29,6 +29,7 @@ public class HospitalService {
        hospital2.setMedical(hos.getMedical());
        hospital2.setHname(hos.getHname());
        hospital2.setAdmin(hos.getAdmin());
+       hospital2.setH_id(hos.getH_id());
        return hospitalRepository.save(hospital2);
     }
 

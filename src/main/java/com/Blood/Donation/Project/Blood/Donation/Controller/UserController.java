@@ -9,16 +9,16 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/user")
 public class UserController {
     @Autowired
     UserService userService;
 
-    @GetMapping
-    public ResponseEntity<List<User>> getuser()
-    {
-        return ResponseEntity.ok(userService.getuser());
+    @GetMapping("/admin/{adminId}")
+    public ResponseEntity<List<User>> getUsersByAdmin(@PathVariable Long adminId) {
+        return ResponseEntity.ok(userService.getUsersByAdmin(adminId));
     }
 
     @PostMapping

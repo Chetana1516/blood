@@ -11,9 +11,9 @@ public class UserService {
     @Autowired
     UserRepository userRepository;
 
-    public List<User> getuser()
+    public List<User> getUsersByAdmin(Long adminId)
     {
-        return userRepository.findAll();
+        return userRepository.findAllByAdmin_AdminId(adminId);
     }
 
     public User insertuser(User user)

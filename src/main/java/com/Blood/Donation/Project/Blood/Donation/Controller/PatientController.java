@@ -2,19 +2,23 @@ package com.Blood.Donation.Project.Blood.Donation.Controller;
 
 import com.Blood.Donation.Project.Blood.Donation.Entity.Medical;
 import com.Blood.Donation.Project.Blood.Donation.Entity.Patient;
+import com.Blood.Donation.Project.Blood.Donation.Entity.SOS;
 import com.Blood.Donation.Project.Blood.Donation.Service.PatientService;
+import com.Blood.Donation.Project.Blood.Donation.Service.SosService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/patient")
 public class PatientController {
 
     @Autowired
     PatientService patientService;
+    @Autowired
+    SosService sosService;
 
     @GetMapping
     public ResponseEntity<List<Patient>> getpatient()
@@ -39,4 +43,8 @@ public class PatientController {
     {
         return ResponseEntity.ok(patientService.deletepatient(p_id));
     }
+
+
+
+
 }
