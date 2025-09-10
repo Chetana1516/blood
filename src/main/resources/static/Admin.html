@@ -35,10 +35,10 @@
     <a href="HospitalsAdmin.html"><i class="bi bi-hospital me-2"></i> Manage Hospitals</a>
     <a href="MedicalCamps.html"><i class="bi bi-calendar-event me-2"></i> Medical Camps</a>
     <a href="DonorEMR.html"><i class="bi bi-exclamation-triangle me-2"></i> Donor Emergency MSG</a>
-    <a href="NotificationsSent.html"><i class="bi bi-megaphone me-2"></i> Send Notifications</a>
+
     <a href="Reports.html"><i class="bi bi-graph-up me-2"></i> Reports & Analytics</a>
     <a href="Settings.html"><i class="bi bi-gear me-2"></i> Settings</a>
-    <a href="Logout.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+
 </div>
 
 <!-- Content -->
@@ -48,21 +48,21 @@
     <!-- Dashboard Cards -->
     <div class="row mb-4">
         <div class="col-md-4">
-            <div class="stat-card bg-danger text-center" onclick="window.location.href='Donarsdata.html'">
+            <div class="stat-card bg-danger text-center" >
                 <i class="bi bi-people fs-2 mb-2"></i>
-                <h4>Total Donors</h4>
+                <h4>Total Users</h4>
                 <p id="donorsCount">0</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="stat-card bg-warning text-dark text-center" onclick="window.location.href='Requestbloodhistory.html'">
+            <div class="stat-card bg-warning text-dark text-center" >
                 <i class="bi bi-droplet-half fs-2 mb-2"></i>
-                <h4>Requests</h4>
+                <h4>Total Donors</h4>
                 <p id="requestsCount">0</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="stat-card bg-success text-center" onclick="window.location.href='Camps.html'">
+            <div class="stat-card bg-success text-center" >
                 <i class="bi bi-hospital fs-2 mb-2"></i>
                 <h4>Medical Camps</h4>
                 <p id="campsCount">0</p>
@@ -88,9 +88,9 @@
             document.getElementById("requestsCount").innerText = donors;
             document.getElementById("campsCount").innerText = camps;
 
-            console.log("✅ Dashboard counts loaded");
+            console.log(" Dashboard counts loaded");
           } catch(err) {
-            console.error("❌ Error loading dashboard counts:", err);
+            console.error(" Error loading dashboard counts:", err);
           }
         }
 

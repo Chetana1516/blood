@@ -66,7 +66,7 @@ public class SosService {
 
                //  Send email to donor
             SimpleMailMessage email = new SimpleMailMessage();
-            email.setFrom("maryp85537@gmail.com");
+            email.setFrom("blooddonationmsg@gmail.com");
             email.setSubject("Thank You Message from Patient ");
             email.setTo(donor.getDmail());
             email.setText("Dear " + donor.getDname() + ",\n\n"
@@ -109,7 +109,7 @@ public class SosService {
 //Send email to admin with donor details
             SimpleMailMessage email = new SimpleMailMessage();
             //email.setTo(admin.getAdmin_email());// using admin email from DB
-            email.setFrom("maryp85537@gmail.com");
+            email.setFrom("blooddonationmsg@gmail.com");
             email.setSubject(donor.getDname()+donor.getD_id());
             email.setTo(admin.getAdmin_email());
             email.setSubject("Emergency from donor: " + donor.getDname() + " (ID: " + donor.getD_id() + ")");
